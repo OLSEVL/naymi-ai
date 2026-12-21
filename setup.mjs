@@ -14,8 +14,8 @@ import yaml from 'js-yaml'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PORT = 3737
 const CONFIG_PATH = path.join(__dirname, 'config/profile.yml')
-const PORTALS_PATH = path.join(__dirname, 'portals.yml')
 const SETUP_DONE_PATH = path.join(__dirname, 'config/.setup-done')
+/** Ключевые слова setup (раньше portals.yml / ATS) — теперь в ua-feeds body_filter не пишем отсюда */
 
 function readYaml(p) {
   try { return yaml.load(fs.readFileSync(p, 'utf8')) || {} } catch { return {} }
@@ -454,17 +454,17 @@ select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
         <div class="step-title" style="margin-bottom:8px">Готово!</div>
-        <div class="step-desc" style="margin-bottom:0">Конфіг збережено. Відкрий проєкт в Claude Code або OpenCode — вставте URL вакансії і починайте.</div>
+        <div class="step-desc" style="margin-bottom:0">Конфіг збережено. Далі — OpenRouter (рекомендовано) або Claude Code.</div>
         <div class="cmd-block">
-          <span>claude .</span>
-          <button class="copy-btn" onclick="cp('claude .')">копіювати</button>
+          <span>npm run recruiter -- "URL вакансії"</span>
+          <button class="copy-btn" onclick="cp('npm run recruiter -- &quot;URL вакансії&quot;')">копіювати</button>
         </div>
         <div class="cmd-block">
-          <span>opencode</span>
-          <button class="copy-btn" onclick="cp('opencode')">копіювати</button>
+          <span>cp .env.example .env  # + OPENROUTER_API_KEY</span>
+          <button class="copy-btn" onclick="cp('cp .env.example .env')">копіювати</button>
         </div>
         <p style="margin-top:20px;font-size:13px;color:var(--text-3)">
-          Потім вставте URL або текст вакансії — агент запустить повний пайплайн.
+          Ключ: https://openrouter.ai/keys · Альтернатива: <code>claude .</code>
         </p>
       </div>
     </div>
@@ -723,18 +723,16 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
-  if (req.method === 'GET'  && p === '/api/portals') {
+  // ATS portals.yml удалён — setup отдаёт пустой title_filter (UI step 3 не падает)
+  if (req.method === 'GET' && p === '/api/portals') {
     res.writeHead(200, CORS)
-    return res.end(JSON.stringify(readYaml(PORTALS_PATH)))
+    return res.end(JSON.stringify({ title_filter: { positive: [], negative: [] } }))
   }
 
   if (req.method === 'POST' && p === '/api/portals') {
-    try {
-      const data = await body(req)
-      writeYaml(PORTALS_PATH, data)
-      res.writeHead(200, CORS); res.end(JSON.stringify({ ok: true }))
-    } catch(e) { res.writeHead(400, CORS); res.end(JSON.stringify({ error: e.message })) }
-    return
+    // no-op: ключевые слова UA — в config/ua-feeds.yml / Admin → Настройки
+    res.writeHead(200, CORS)
+    return res.end(JSON.stringify({ ok: true, note: 'portals.yml removed; use ua-feeds.yml' }))
   }
 
   res.writeHead(404); res.end()

@@ -5,7 +5,7 @@
  * Checks all prerequisites and prints a pass/fail checklist.
  */
 
-import { existsSync, mkdirSync, readdirSync } from 'fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -90,16 +90,42 @@ function checkProfile() {
   };
 }
 
-function checkPortals() {
-  if (existsSync(join(projectRoot, 'portals.yml'))) {
-    return { pass: true, label: 'portals.yml found' };
+/** UA/EU фиды — Watcher и кнопка «Сканировать UA» (ATS/portals.yml больше нет). */
+function checkUaFeeds() {
+  if (existsSync(join(projectRoot, 'config', 'ua-feeds.yml'))) {
+    return { pass: true, label: 'config/ua-feeds.yml found' };
   }
   return {
     pass: false,
-    label: 'portals.yml not found',
+    label: 'config/ua-feeds.yml not found',
+    fix: ['Create config/ua-feeds.yml with sources/categories for UA scan'],
+  };
+}
+
+/** OpenRouter key — для CV/PDF (lib/tailor-cv.mjs). */
+function checkOpenRouter() {
+  // Load .env lightly (same rules as agent/openrouter.mjs)
+  const envPath = join(projectRoot, '.env');
+  if (existsSync(envPath)) {
+    for (const raw of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eq = line.indexOf('=');
+      if (eq <= 0) continue;
+      const key = line.slice(0, eq).trim();
+      let val = line.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
+      if (key && process.env[key] === undefined) process.env[key] = val;
+    }
+  }
+  if (process.env.OPENROUTER_API_KEY) {
+    return { pass: true, label: 'OPENROUTER_API_KEY set' };
+  }
+  return {
+    pass: false,
+    label: 'OPENROUTER_API_KEY not set',
     fix: [
-      'Run: cp templates/portals.example.yml portals.yml',
-      'Then customize with your target companies',
+      'Copy .env.example → .env and paste a key from https://openrouter.ai/keys',
+      'Then: npm run recruiter -- "job URL or JD text"',
     ],
   };
 }
@@ -159,11 +185,12 @@ async function main() {
     await checkPlaywright(),
     checkCv(),
     checkProfile(),
-    checkPortals(),
+    checkUaFeeds(),
+    checkOpenRouter(),
     checkFonts(),
     checkAutoDir('data'),
     checkAutoDir('output'),
-    checkAutoDir('reports'),
+    // reports/ больше не используется — оценка без markdown-отчётов
   ];
 
   let failures = 0;
@@ -186,9 +213,9 @@ async function main() {
     console.log(`Result: ${failures} issue${failures === 1 ? '' : 's'} found. Fix them and run \`npm run doctor\` again.`);
     process.exit(1);
   } else {
-    console.log('Result: All checks passed. You\'re ready to go! Run `claude` to start.');
+    console.log('Result: All checks passed. Run: npm run recruiter -- "job URL"');
     console.log('');
-    console.log('Join the community: https://discord.gg/8pRpHETxa4');
+    console.log('OpenRouter: https://openrouter.ai/keys');
     process.exit(0);
   }
 }

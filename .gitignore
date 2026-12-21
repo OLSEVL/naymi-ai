@@ -2,6 +2,10 @@
 data/applications.md
 data/pipeline.md
 data/scan-history.tsv
+data/cv-by-url.json
+data/vacancy-summaries.json
+data/vacancy-viewed.json
+/_*
 reports/*.md
 !reports/.gitkeep
 output/*
@@ -23,6 +27,11 @@ portals.yml
 modes/_profile.md
 .update-dismissed
 .update-lock
+
+# Secrets
+.env
+data/auth/
+
 
 # Generated
 .resolved-prompt-*

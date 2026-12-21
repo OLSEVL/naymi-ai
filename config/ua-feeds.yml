@@ -1,0 +1,278 @@
+max_posted_age_days: 7
+allow_undated_offers: true
+prune_stale_pending: true
+verbose_http_log: false
+workua_quiet_mode: true
+sources:
+  DOU:
+    enabled: false
+    categories:
+      - PHP
+      - Python
+      - Data Science
+      - Machine Learning
+      - Data Engineer
+      - Artificial Intelligence
+      - AI/ML
+      - Full Stack
+      - DevOps
+      - Support
+  Djinni:
+    enabled: true
+    categories:
+      - PHP
+      - Laravel
+      - Python
+      - Data Science
+      - Data Engineer
+      - Data Analyst
+      - DevOps
+      - Docker
+      - Kubernetes
+      - Support
+  Jobico:
+    enabled: false
+    categories:
+      - PHP
+      - Laravel
+      - Python
+      - AI Engineer
+      - Machine Learning
+      - FastAPI
+      - LLM
+      - DevOps
+      - Docker
+      - Kubernetes
+      - Support
+      - Technical Support
+  RobotaUa:
+    enabled: true
+    categories:
+      - PHP
+      - Laravel
+      - Symfony
+      - Senior PHP
+      - Backend
+      - Backend Developer
+      - Senior Backend
+      - AI Engineer
+      - Machine Learning
+      - Data Engineer
+      - Python
+      - DevOps
+      - Docker
+      - Kubernetes
+      - Technical Support
+      - Support Engineer
+  WorkUa:
+    enabled: true
+    categories:
+      - php
+      - laravel
+      - python
+      - data-scientist
+      - data-engineer
+      - machine-learning
+      - ai
+      - devops
+      - docker
+      - kubernetes
+      - support
+      - technical-support
+  HappyMonday:
+    enabled: false
+    categories:
+      - php
+      - python
+      - devops
+      - fullstack-developer
+      - data-science
+      - data-analyst
+      - big-data
+      - pidtrymka
+      - system_administrator
+    prefer_updated_at: true
+  LinkedIn:
+    enabled: false
+    categories:
+      - PHP
+      - Laravel
+      - AI Engineer remote
+      - LLM Engineer
+      - DevOps
+      - Technical Support
+    location: European Economic Area
+  JustJoin:
+    enabled: false
+    categories:
+      - php
+      - python
+      - data
+      - ai
+      - devops
+  NoFluff:
+    enabled: false
+    categories:
+      - php
+      - python
+      - data
+      - artificial-intelligence
+      - devops
+  Jooble:
+    enabled: true
+    categories:
+      - PHP
+      - Laravel
+      - Backend Developer
+      - Backend Engineer
+      - AI Engineer
+      - LLM Engineer
+      - Python
+      - DevOps
+      - Technical Support Engineer
+      - Support
+      - Support Engineer
+    location:
+      - Europe
+      - Ukraine
+  WeWorkRemotely:
+    enabled: false
+    categories:
+      - programming
+      - devops
+      - support
+  RemoteCo:
+    enabled: false
+    categories:
+      - developer
+      - customer-service
+  Wellfound:
+    enabled: false
+    categories:
+      - software-engineer
+      - backend-engineer
+      - devops-engineer
+      - data-engineer
+linkedin_location: European Economic Area
+jooble_location: Europe, Ukraine
+body_filter:
+  positive:
+    - PHP
+    - Laravel
+    - Yii
+    - Symfony
+    - Drupal
+    - REST API
+    - Horizon
+    - Redis
+    - JavaScript
+    - TypeScript
+    - Node.js
+    - Python
+    - FastAPI
+    - Data Scientist
+    - Data Science
+    - Data Engineer
+    - AI Engineer
+    - AI Architect
+    - AI Solution
+    - Solution Architect
+    - ML Engineer
+    - Machine Learning
+    - AI
+    - AI/ML
+    - Computer Vision
+    - Deep Learning
+    - Neural Network
+    - AI Agent
+    - Generative
+    - LLM
+    - GPT
+    - OpenAI
+    - Anthropic
+    - LangChain
+    - LangGraph
+    - RAG
+    - MCP
+    - embeddings
+    - PyTorch
+    - TensorFlow
+    - Hugging Face
+    - Generative AI
+    - GenAI
+    - MLOps
+    - Agentic
+    - нейросет
+    - нейронн
+    - нейромереж
+    - машинн
+    - комп'ютерн
+    - компьютерн
+    - DevOps
+    - SRE
+    - Site Reliability
+    - Docker
+    - Kubernetes
+    - K8s
+    - kubectl
+    - Terraform
+    - Ansible
+    - Helm
+    - AWS
+    - Amazon Web Services
+    - Azure
+    - GCP
+    - Google Cloud
+    - CI/CD
+    - GitLab CI
+    - GitHub Actions
+    - Jenkins
+    - Prometheus
+    - Grafana
+    - Platform Engineer
+    - Cloud Engineer
+    - Infrastructure as Code
+    - IaC
+    - Support
+    - Technical Support
+    - Tech Support
+    - IT Support
+    - Customer Support
+    - Support Engineer
+    - Support Specialist
+    - Service Desk
+    - Helpdesk
+    - Help Desk
+    - L1 Support
+    - L2 Support
+    - L3 Support
+    - Application Support
+    - Product Support
+    - підтримк
+    - техподдерж
+    - саппорт
+    - Service Desk Engineer
+    - NOC
+    - ITSM
+  negative:
+    - Intern
+    - Trainee
+    - Internship
+    - Java Developer
+    - Java Engineer
+    - Java Software
+    - Core Java
+    - Spring Boot
+    - Kotlin
+    - Golang
+    - Go Developer
+    - React Native
+    - Android
+    - iOS
+    - Shopify
+    - Magento
+    - .NET
+    - військовій
+    - служба
+    - командир
+

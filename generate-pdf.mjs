@@ -10,10 +10,10 @@
  * Uses Chromium headless to render the HTML and produce a clean, ATS-parseable PDF.
  */
 
-import { chromium } from 'playwright';
 import { resolve, dirname } from 'path';
 import { readFile } from 'fs/promises';
 import { fileURLToPath } from 'url';
+import { launchChromium } from './lib/playwright-launch.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -129,7 +129,8 @@ async function generatePDF() {
     console.log(`🧹 ATS normalization: ${totalReplacements} replacements (${breakdown})`);
   }
 
-  const browser = await chromium.launch({ headless: true });
+  // launchChromium чинит битый PLAYWRIGHT_BROWSERS_PATH от Cursor sandbox
+  const browser = await launchChromium();
   try {
     const page = await browser.newPage();
 

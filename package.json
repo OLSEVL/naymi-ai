@@ -1,34 +1,30 @@
 {
   "name": "naymi-ai",
   "version": "1.0.0",
-  "description": "Персональний AI-рекрутер для українського ринку праці — на базі Claude Code",
+  "description": "Сканер вакансий UA/EU + pipeline + CV/PDF под JD",
   "scripts": {
+    "admin": "node admin.mjs",
+    "portal": "node admin.mjs",
+    "start": "node admin.mjs",
+    "watch": "node watch.mjs",
     "setup": "node setup.mjs",
     "doctor": "node doctor.mjs",
-    "verify": "node verify-pipeline.mjs",
-    "normalize": "node normalize-statuses.mjs",
-    "dedup": "node dedup-tracker.mjs",
-    "merge": "node merge-tracker.mjs",
-    "pdf": "node generate-pdf.mjs",
-    "sync-check": "node cv-sync-check.mjs",
-    "update:check": "node update-system.mjs check",
-    "update": "node update-system.mjs apply",
-    "rollback": "node update-system.mjs rollback",
-    "liveness": "node check-liveness.mjs",
-    "scan": "node scan.mjs"
+    "scan:ua": "node scan-ua.mjs",
+    "login:portal": "node lib/browser-login.mjs",
+    "login:status": "node lib/browser-login.mjs --status",
+    "pdf": "node generate-pdf.mjs"
   },
   "keywords": [
     "ai",
     "job-search",
     "ukraine",
-    "career",
     "automation",
-    "claude-code",
-    "recruiter"
+    "openrouter"
   ],
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "fast-xml-parser": "^5.11.2",
     "js-yaml": "^4.1.1",
     "playwright": "^1.58.1"
   }
